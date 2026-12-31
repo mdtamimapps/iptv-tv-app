@@ -22,7 +22,18 @@
             android:textStyle="bold" />
 
         <Button
+            android:id="@+id/btnIptvidn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_button"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:text="IPTVIDN Live"
+            android:textColor="@color/text_primary" />
+
+        <Button
             android:id="@+id/btnPlaylist"
+            android:layout_marginStart="12dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_button"
