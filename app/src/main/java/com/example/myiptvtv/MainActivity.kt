@@ -86,6 +86,9 @@ class MainActivity : AppCompatActivity() {
         rvCategories.adapter = categoryAdapter
 
         // ---- Top buttons ----
+        findViewById<Button>(R.id.btnIptvidn).setOnClickListener {
+            startActivity(Intent(this, WebViewActivity::class.java))
+        }
         findViewById<Button>(R.id.btnPlaylist).setOnClickListener { showPlaylistDialog() }
         findViewById<Button>(R.id.btnFavorites).setOnClickListener {
             favoritesOnly = !favoritesOnly
