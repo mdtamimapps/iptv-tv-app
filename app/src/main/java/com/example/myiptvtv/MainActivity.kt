@@ -70,7 +70,15 @@ class MainActivity : AppCompatActivity() {
         val rvChannels = findViewById<RecyclerView>(R.id.rvChannels)
         val isTv = (resources.configuration.uiMode and Configuration.UI_MODE_TYPE_MASK) ==
             Configuration.UI_MODE_TYPE_TELEVISION
-        rvChannels.layoutManager = GridLayoutManager(this, if (isTv) 5 else 3)
+        val isLandscape =
+            resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        // Phone portrait: 2 columns. Phone landscape: 4. TV: 5.
+        val spanCount = when {
+            isTv -> 5
+            isLandscape -> 4
+            else -> 2
+        }
+        rvChannels.layoutManager = GridLayoutManager(this, spanCount)
         rvChannels.adapter = channelAdapter
         rvChannels.setHasFixedSize(true)
 
